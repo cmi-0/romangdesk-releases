@@ -1,10 +1,10 @@
 {
-  "version": "1.7.4",
+  "version": "1.7.5",
   "files": [
     "core.gs",
     "Dialog.html"
   ],
   "shell": 2,
   "note": "",
-  "at": "2026-12-07T21:41:09.558Z"
+  "at": "2026-12-12T03:02:28.868Z"
 }
