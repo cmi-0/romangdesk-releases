@@ -7,21 +7,21 @@
 
 <label>① 웹앱 주소 (배포 후 나온 …/exec 주소)</label>
 <input type="text" id="exec" placeholder="https://script.google.com/macros/s/…/exec">
-<div class="hint">비어 있으면: 확장 프로그램 → Apps Script → 배포 → 새 배포 → 유형 <b>웹 앱</b> → 실행: <b>나</b>, 액세스: <b>모든 사용자</b> → 나온 주소를 붙여 넣어요.</div>
+<div class="hint">비어 있으면: 확장 프로그램 → Apps Script → 배포 → 새 배포 → 유형 <b>웹 앱</b> → 실행: <b>나</b>, 액세스: <b>모든 사용자</b> → 나온 주소를 붙여 넣습니다.</div>
 
 <label>② PC 앱용 연결 키</label>
 <textarea id="key" readonly></textarea>
 <div><button id="cp">복사</button><span class="ok" id="cpm"></span></div>
 
-<label>③ 폰·태블릿용 QR <span style="font-weight:400;color:#6e6b85">(웹앱 주소를 넣으면 나와요)</span></label>
+<label>③ 폰·태블릿용 QR <span style="font-weight:400;color:#6e6b85">(웹앱 주소를 넣으면 나옵니다)</span></label>
 <div class="row">
-  <div id="qr"><span class="hint">웹앱 주소가<br>필요해요</span></div>
+  <div id="qr"><span class="hint">웹앱 주소가<br>필요합니다</span></div>
   <div style="flex:1">
     <input type="text" id="app" placeholder="앱 주소 (예: https://romangdesk.vercel.app)">
-    <div class="hint">폰·태블릿 앱을 올린 주소예요. 처음 한 번만 적으면 기억해요. QR을 찍으면 앱이 열리면서 자동으로 연결돼요.</div>
+    <div class="hint">폰·태블릿 앱을 올린 주소입니다. 처음 한 번만 적으면 기억합니다. QR을 찍으면 앱이 열리면서 자동으로 연결됩니다.</div>
   </div>
 </div>
-<div class="warn">QR과 연결 키는 <b>비밀번호와 같아요.</b> 화면 캡처나 메신저로 남에게 보내지 마세요.</div>
+<div class="warn">QR과 연결 키는 <b>비밀번호와 같습니다.</b> 화면 캡처나 메신저로 남에게 보내지 마십시오.</div>
 
 <script>//---------------------------------------------------------------------
 //
@@ -2321,5 +2321,5 @@ var qrcode = function() {
     return qrcode;
 }));
 </script>
-<script>var DATA=<?!= data ?>,$=function(e){return document.querySelector(e)};function b64u(e){return btoa(e).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}function keyOf(){var e=$("#exec").value.trim();return/^https:\/\/script\.google\.com\//.test(e)?"RD1."+b64u(JSON.stringify({u:e,c:DATA.code})):""}function draw(){var e=keyOf();$("#key").value=e||"(웹앱 주소를 먼저 넣어 주세요)";var r=$("#app").value.trim().replace(/\/+$/,""),t=$("#qr");if(!e||!/^https:\/\//.test(r)){t.innerHTML='<span class="hint">웹앱 주소와 앱 주소가<br>모두 필요해요</span>';return}try{var n=qrcode(0,"L");n.addData(r+"/#k="+e),n.make(),t.innerHTML=n.createSvgTag({cellSize:4,margin:2,scalable:!0})}catch{t.innerHTML='<span class="hint">QR을 만들지 못했어요</span>'}}DATA.isNew?($("#ttl").textContent="🔗 새 연결 코드를 만들었어요",$("#sub").innerHTML="지금까지 연결한 기기는 <b>모두 끊겼어요.</b> PC는 연결 키를 다시 붙여 넣고, 폰·태블릿은 QR을 다시 찍어 주세요.<br>나중에 기기를 더 연결할 때는 메뉴 <b>기기 추가하기</b>로 이 키와 QR을 다시 볼 수 있어요."):($("#ttl").textContent="➕ 기기 추가하기",$("#sub").innerHTML="지금 쓰는 연결 키와 QR이에요. 새 기기에 넣어도 <b>이미 연결된 기기는 그대로</b>예요."),$("#exec").value=DATA.execUrl||"",$("#app").value=DATA.appUrl||"",$("#exec").oninput=draw,$("#exec").onchange=function(){google.script.run.saveExecUrl($("#exec").value.trim())},$("#app").oninput=function(){draw()},$("#app").onchange=function(){google.script.run.saveAppUrl($("#app").value.trim())},$("#cp").onclick=function(){var e=keyOf();e&&navigator.clipboard.writeText(e).then(function(){$("#cpm").textContent="복사했어요"},function(){$("#key").select(),document.execCommand("copy"),$("#cpm").textContent="복사했어요"})},draw();
+<script>var DATA=<?!= data ?>,$=function(e){return document.querySelector(e)};function b64u(e){return btoa(e).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}function keyOf(){var e=$("#exec").value.trim();return/^https:\/\/script\.google\.com\//.test(e)?"RD1."+b64u(JSON.stringify({u:e,c:DATA.code})):""}function draw(){var e=keyOf();$("#key").value=e||"(웹앱 주소를 먼저 넣어 주십시오)";var r=$("#app").value.trim().replace(/\/+$/,""),t=$("#qr");if(!e||!/^https:\/\//.test(r)){t.innerHTML='<span class="hint">웹앱 주소와 앱 주소가<br>모두 필요합니다</span>';return}try{var n=qrcode(0,"L");n.addData(r+"/#k="+e),n.make(),t.innerHTML=n.createSvgTag({cellSize:4,margin:2,scalable:!0})}catch{t.innerHTML='<span class="hint">QR을 만들지 못했습니다</span>'}}DATA.isNew?($("#ttl").textContent="🔗 새 연결 코드를 만들었습니다",$("#sub").innerHTML="지금까지 연결한 기기는 <b>모두 끊겼습니다.</b> PC는 연결 키를 다시 붙여 넣고, 폰·태블릿은 QR을 다시 찍어 주십시오.<br>나중에 기기를 더 연결할 때는 메뉴 <b>기기 추가하기</b>로 이 키와 QR을 다시 볼 수 있습니다."):($("#ttl").textContent="➕ 기기 추가하기",$("#sub").innerHTML="지금 쓰는 연결 키와 QR입니다. 새 기기에 넣어도 <b>이미 연결된 기기는 그대로</b>입니다."),$("#exec").value=DATA.execUrl||"",$("#app").value=DATA.appUrl||"",$("#exec").oninput=draw,$("#exec").onchange=function(){google.script.run.saveExecUrl($("#exec").value.trim())},$("#app").oninput=function(){draw()},$("#app").onchange=function(){google.script.run.saveAppUrl($("#app").value.trim())},$("#cp").onclick=function(){var e=keyOf();e&&navigator.clipboard.writeText(e).then(function(){$("#cpm").textContent="복사했습니다"},function(){$("#key").select(),document.execCommand("copy"),$("#cpm").textContent="복사했습니다"})},draw();
 </script></body></html>
